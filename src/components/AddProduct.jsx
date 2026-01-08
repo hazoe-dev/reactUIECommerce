@@ -24,10 +24,24 @@ export const AddProduct = () => {
         // setProduct({...product, image: e.target.files[0]})
     };
 
+    const handleInputDateChange = (e) => {
+        const { name, value } = e.target; // value = yyyy-MM-dd
+
+        const formattedDate = value
+            ? value.split("-").reverse().join("-") // dd-MM-yyyy
+            : "";
+
+        setProduct(prev => ({
+            ...prev,
+            [name]: formattedDate
+        }));
+    };
+
+
     const submitHandler = (event) => {
         event.preventDefault();
         const formData = new FormData();
-        formData.append("imageFile", image);
+        formData.append("image", image);
         formData.append(
             "product",
             new Blob([JSON.stringify(product)], {type: "application/json"})
@@ -154,7 +168,7 @@ export const AddProduct = () => {
                             className="form-control"
                             value={product.releaseDate}
                             name="releaseDate"
-                            onChange={handleInputChange}
+                            onChange={handleInputDateChange}
                             id="releaseDate"
                         />
                     </div>
