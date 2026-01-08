@@ -36,7 +36,7 @@ export const Home = () => {
                         className="card mb-3"
                         key={product.id}
                         style={{
-                            width: "270px",
+                            width: "300px",
                             height: "210px",
                             boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
                             borderRadius: "10px",
@@ -82,7 +82,7 @@ export const Home = () => {
                                         marginBottom: "5px",
                                     }}
                                 >
-                                    <i className="bi bi-currency-rupee"></i>
+                                    <i className="bi bi-currency-dollar"></i>
                                     {product.price}
                                 </h5>
                             </div>
