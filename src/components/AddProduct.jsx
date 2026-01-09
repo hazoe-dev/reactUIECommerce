@@ -85,7 +85,7 @@ const AddProduct = () => {
 
     setLoading(true);
     const formData = new FormData();
-    formData.append("imageFile", image);
+    formData.append("image", image);
     formData.append(
       "product",
       new Blob([JSON.stringify(product)], { type: "application/json" })
@@ -235,7 +235,6 @@ const AddProduct = () => {
               onChange={handleInputChange}
             />
             <label className="form-check-label">
-              <input type="text" />
               Product Available
             </label>
           </div>

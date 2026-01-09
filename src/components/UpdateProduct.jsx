@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
+import imageCompression from "browser-image-compression";
+
 
 const UpdateProduct = () => {
   const { id } = useParams();
@@ -72,12 +74,9 @@ const UpdateProduct = () => {
     console.log("productsdfsfsf", updateProduct)
     const updatedProduct = new FormData();
     if (imageChanged && image) {
-      updatedProduct.append("imageFile", image);
-    } else {
-      // Send null or empty value when no image is selected by user
-      updatedProduct.append("imageFile", null);
+      formData.append("image", image);
     }
-    
+
     updatedProduct.append(
       "product",
       new Blob([JSON.stringify(updateProduct)], { type: "application/json" })
@@ -116,13 +115,21 @@ const UpdateProduct = () => {
   };
 
 
-  const handleImageChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      setImage(e.target.files[0]);
-      setImageChanged(true); // Mark that user has selected a new image
-    }
+
+  const handleImageChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const compressed = await imageCompression(file, {
+      maxSizeMB: 1,
+      maxWidthOrHeight: 1024,
+      useWebWorker: true,
+    });
+
+    setImage(compressed);
+    setImageChanged(true);// Mark that user has selected a new image
   };
-  
+
 
   if (!product.id) {
     return (
