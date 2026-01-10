@@ -229,11 +229,12 @@ const UpdateProduct = () => {
                   >
                     <option value="">Select category</option>
                     <option value="Laptop">Laptop</option>
-                    <option value="Headphone">Headphone</option>
-                    <option value="Mobile">Mobile</option>
+                    <option value="Headphones">Headphones</option>
+                    <option value="Smartphone">Smartphone</option>
                     <option value="Electronics">Electronics</option>
                     <option value="Toys">Toys</option>
                     <option value="Fashion">Fashion</option>
+                    <option value="Accessories">Accessories</option>
                   </select>
                   {errors.category && <div className="invalid-feedback">{errors.category}</div>}
                 </div>
