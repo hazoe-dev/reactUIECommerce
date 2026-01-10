@@ -71,19 +71,22 @@ const UpdateProduct = () => {
     setLoading(true);
     e.preventDefault();
     console.log("images", image)
-    console.log("productsdfsfsf", updateProduct)
+    console.log("product", updateProduct)
+
     const updatedProduct = new FormData();
     if (imageChanged && image) {
-      formData.append("image", image);
+      updatedProduct.append("image", image);
     }
 
     updatedProduct.append(
       "product",
       new Blob([JSON.stringify(updateProduct)], { type: "application/json" })
     );
-  
 
-  console.log("formData : ", updatedProduct)
+    for (let pair of updatedProduct.entries()) {
+      console.log(pair[0], pair[1]);
+    }
+
     axios
       .put(`${baseUrl}/api/product/${id}`, updatedProduct, {
         headers: {
