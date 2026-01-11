@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import unplugged from "../assets/unplugged.png";
 
 const SearchResults = () => {
   const location = useLocation();
@@ -74,7 +75,7 @@ const SearchResults = () => {
               <div key={product.id} className="col">
                 <div className="card h-100 shadow-sm">
                   <img 
-                    src={convertBase64ToDataURL(product.productImage)} 
+                    src={convertBase64ToDataURL(product.imageData)}
                     className="card-img-top p-3" 
                     alt={product.name}
                     style={{ height: "200px", objectFit: "contain", cursor: "pointer" }}
